@@ -1,0 +1,23 @@
+{
+  "name": "super-soccer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SUPER SOCCER - Browser-based 3D arcade multiplayer football game (Phase 01 Foundation)",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n SERVER,CLIENT -c green,cyan \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:client": "npm --workspace=client run dev",
+    "dev:server": "npm --workspace=server run dev",
+    "build": "npm run build:server && npm run build:client",
+    "build:client": "npm --workspace=client run build",
+    "build:server": "npm --workspace=server run build",
+    "typecheck": "npm --workspace=server run typecheck && npm --workspace=client run typecheck",
+    "start:server": "npm --workspace=server run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
